@@ -271,7 +271,7 @@ To migrate such a system, downgrade `rpm` first:
   rpm-4.19.1.1-30.el10.x86_64
   ```
 
-  If the version is different, and the migration tool doesn't report the error above, you don't need to downgrade.
+  If you have any other version, you don't need to downgrade.
 
 - Downgrade `rpm` together with all the packages built from the same source, like `rpm-libs` and `python3-rpm`, to the previous version:
 
