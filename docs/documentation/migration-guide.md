@@ -32,6 +32,10 @@ Make sure you are using reliable console access to your system. It's recommended
 Ensure that the `/boot` partition has sufficient available space. The new AlmaLinux kernel installs alongside existing versions rather than replacing them. A 512 Mb partition is ok to accommodate three kernel versions.
 :::
 
+::: warning
+The `rpm-4.19.1.1-30.el10` package of CentOS Stream 10 can't read some AlmaLinux packages. If your system has it installed, [downgrade the rpm package](#downgrading-the-rpm-package) before running the migration tool.
+:::
+
 ## Migrating using AlmaLinux public repositories (Online Systems)
 
 These steps are suitable for standard migrations on online systems that can access official AlmaLinux repositories during the migration process.
@@ -43,6 +47,8 @@ Convert your EL8, EL9 or EL10 system to AlmaLinux using CLI:
   ```
   sudo dnf update -y
   ```
+
+- If you are migrating from CentOS Stream 10, check whether you need to [downgrade the rpm package](#downgrading-the-rpm-package).
 
 - Run the following command to download [almalinux-deploy.sh](https://github.com/AlmaLinux/almalinux-deploy/blob/master/almalinux-deploy.sh) script:
   ```
@@ -144,6 +150,8 @@ Convert your EL8, EL9 or EL10 system to AlmaLinux using CLI:
 
 - It's highly recommended that your operating system have all the most recent packages.
 
+- If you are migrating from CentOS Stream 10, check whether you need to [downgrade the rpm package](#downgrading-the-rpm-package).
+
 - The [almalinux-deploy.sh](https://github.com/AlmaLinux/almalinux-deploy/blob/master/almalinux-deploy.sh) script is available on your system.
 
 - Run the script using one of the following methods:
@@ -242,6 +250,49 @@ sudo bash almalinux-deploy.sh
   $ sudo grubby --info DEFAULT | grep AlmaLinux
   title="AlmaLinux (4.18.0-425.3.1.el8.x86_64) 8.7 (Stone Smilodon)"
   ```
+
+## Downgrading the rpm package
+
+The `rpm-4.19.1.1-30.el10` package of CentOS Stream 10 can't read some AlmaLinux packages, including `almalinux-release`, so neither `rpm` nor `dnf` can install them. The previous version, `rpm-4.19.1.1-29.el10`, doesn't have this problem. See the [almalinux-deploy issue #282](https://github.com/AlmaLinux/almalinux-deploy/issues/282) for details.
+
+On an affected system the migration tool stops before changing anything:
+
+```
+Check rpm reads almalinux-release package                             ERROR
+    rpm-4.19.1.1-30.el10.x86_64 can't read almalinux-release-latest.rpm, AlmaLinux packages can't be installed
+```
+
+To migrate such a system, downgrade `rpm` first:
+
+- Check the installed `rpm` version:
+
+  ```
+  $ rpm -q rpm
+  rpm-4.19.1.1-30.el10.x86_64
+  ```
+
+  If you have any other version, you don't need to downgrade.
+
+- Downgrade `rpm` together with all the packages built from the same source, like `rpm-libs` and `python3-rpm`, to `4.19.1.1-29.el10`:
+
+  ```
+  sudo dnf downgrade $(rpm -qa --qf '%{NAME} %{SOURCERPM}\n' | awk -v srpm="$(rpm -q --qf '%{SOURCERPM}' rpm)" '$2 == srpm {print $1"-4.19.1.1-29.el10"}')
+  ```
+
+  On an air-gapped system, download the `4.19.1.1-29.el10` builds of these packages from the [CentOS Stream 10 BaseOS repository](https://mirror.stream.centos.org/10-stream/BaseOS/) on a connected machine, copy them to the system, and run `sudo dnf downgrade ./*.rpm` in that directory.
+
+- Check that `rpm` was downgraded:
+
+  ```
+  $ rpm -q rpm
+  rpm-4.19.1.1-29.el10.x86_64
+  ```
+
+- Run the migration tool as described in this guide. Don't run `sudo dnf update` in between, as it updates `rpm` back.
+
+:::warning
+The older `rpm` version doesn't include the fixes of the newer one. Downgrade it right before the migration. During the migration, `rpm` is replaced with the AlmaLinux package.
+:::
 
 ## Get Help
 
