@@ -33,7 +33,7 @@ Ensure that the `/boot` partition has sufficient available space. The new AlmaLi
 :::
 
 ::: warning
-The `rpm-4.19.1.1-30.el10` package of CentOS Stream 10 can't read AlmaLinux packages. If your system has it installed, [downgrade the rpm package](#downgrading-the-rpm-package) before running the migration tool.
+The `rpm-4.19.1.1-30.el10` package of CentOS Stream 10 can't read some AlmaLinux packages. If your system has it installed, [downgrade the rpm package](#downgrading-the-rpm-package) before running the migration tool.
 :::
 
 ## Migrating using AlmaLinux public repositories (Online Systems)
