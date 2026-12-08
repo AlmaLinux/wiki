@@ -291,7 +291,7 @@ To migrate such a system, downgrade `rpm` first:
 - Run the migration tool as described in this guide. Don't run `sudo dnf update` in between, as it updates `rpm` back.
 
 :::warning
-The older `rpm` version doesn't include the security fixes of the newer one. Downgrade it right before the migration. During the migration, `rpm` is replaced with the AlmaLinux package.
+The older `rpm` version doesn't include the fixes of the newer one. Downgrade it right before the migration. During the migration, `rpm` is replaced with the AlmaLinux package.
 :::
 
 ## Get Help
