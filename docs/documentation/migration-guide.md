@@ -273,11 +273,13 @@ To migrate such a system, downgrade `rpm` first:
 
   If you have any other version, you don't need to downgrade.
 
-- Downgrade `rpm` together with all the packages built from the same source, like `rpm-libs` and `python3-rpm`, to the previous version:
+- Downgrade `rpm` together with all the packages built from the same source, like `rpm-libs` and `python3-rpm`, to `4.19.1.1-29.el10`:
 
   ```
-  sudo dnf downgrade $(rpm -qa --qf '%{NAME} %{SOURCERPM}\n' | awk -v srpm="$(rpm -q --qf '%{SOURCERPM}' rpm)" '$2 == srpm {print $1}')
+  sudo dnf downgrade $(rpm -qa --qf '%{NAME} %{SOURCERPM}\n' | awk -v srpm="$(rpm -q --qf '%{SOURCERPM}' rpm)" '$2 == srpm {print $1"-4.19.1.1-29.el10"}')
   ```
+
+  On an air-gapped system, download the `4.19.1.1-29.el10` builds of these packages from the [CentOS Stream 10 BaseOS repository](https://mirror.stream.centos.org/10-stream/BaseOS/) on a connected machine, copy them to the system, and run `sudo dnf downgrade ./*.rpm` in that directory.
 
 - Check that `rpm` was downgraded:
 
