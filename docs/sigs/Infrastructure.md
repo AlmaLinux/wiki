@@ -64,3 +64,6 @@ If you would like to help, please join us at [Infrastructure channel](https://ch
 - [Cody Robertson](mailto:crobertson@almalinux.org)
   - Chat login: [codyr](https://chat.almalinux.org/almalinux/messages/@codyr)
   - GitHub profile: [codyro](https://github.com/codyro)
+- [Donald Hawkins](mailto:donald.hawkins@almalinux.org)
+  - Chat login: [svhawk13](https://chat.almalinux.org/almalinux/messages/@svhawk13)
+  - GitHub profile: [svhawk13](https://github.com/SVHawk13)
