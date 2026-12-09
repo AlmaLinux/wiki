@@ -47,6 +47,13 @@ instance without a config drive is not recognized and cloud-init stays
 disabled: the `almalinux` user is not created, the SSH key is not installed,
 and SSH asks for a password that does not exist.
 
+This is deliberate in cloud-init, not a defect of the image. An instance
+that cannot prove which cloud it runs on must not fetch its configuration
+from the metadata service address, because anything on the local network
+could answer there (CVE-2024-6174). See
+[Strict datasource identity before network](https://docs.cloud-init.io/en/latest/reference/breaking_changes.html)
+in the cloud-init documentation.
+
 Start such instances with a config drive:
 
 ```shell
@@ -59,6 +66,17 @@ or make it the default for every instance started from the image:
 ```shell
 $ openstack image set --property img_config_drive=mandatory almalinux-10-ppc64le
 ```
+
+If your network is trusted and you prefer the metadata service to a config
+drive, you can tell cloud-init in your own copy of the image that it runs on
+OpenStack. Either add a file such as `/etc/cloud/cloud.cfg.d/99-datasource.cfg`
+with
+
+```yaml
+datasource_list: [OpenStack]
+```
+
+or add `ci.ds=OpenStack` to the kernel command line.
 
 To check on a running instance which data source was found, look at
 `/run/cloud-init/ds-identify.log` and the output of `cloud-init status --long`.
