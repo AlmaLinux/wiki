@@ -6,6 +6,16 @@ title: "ELevate Changelog"
 
 **Note**, this changelog only includes updates made from 2024-09-24 onwards, and does not include any changes made prior to this date.
 
+## 2026-12-10
+
+Released to Testing:
+
+#### Leapp Repository
+
+- `leapp-upgrade-el8toel9` and `leapp-upgrade-el9toel10` 0.25.0-2.elevate.3:
+  - Remove dracut's LVM udev rules (`64-lvm.rules`) from the upgrade initramfs, so that all logical volumes are activated by the LVM autoactivation rules. This is the upstream fix [(33cbdfa7711737cc70e1d123e605db3139b252c5)](https://github.com/oamg/leapp-repository/commit/33cbdfa7711737cc70e1d123e605db3139b252c5) of the emergency shell on systems with LVM on top of MD RAID ([oamg/leapp-repository#1590](https://github.com/oamg/leapp-repository/issues/1590))
+  - The ELevate own fix of the same problem (dropping the inherited `rd.lvm.lv` kernel arguments from the upgrade boot entry) is reverted as superseded. The `rd.lvm.lv` arguments are kept on the kernel command line of the upgraded system again
+
 ## 2026-11-26
 
 Released to Testing:
