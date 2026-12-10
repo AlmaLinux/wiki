@@ -1,1 +1,9 @@
-{ "bracketSameLine": true }
+{
+  "bracketSameLine": true,
+  "overrides": [
+    {
+      "files": "docs/development/Modified-packages.md",
+      "options": { "proseWrap": "never" }
+    }
+  ]
+}
