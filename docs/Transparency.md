@@ -64,9 +64,16 @@ Some assets were initially owned by CloudLinux, Inc, but were transferred from C
 
 The Board of Directors meets monthly on the second Tuesday of the month. At each meeting, the board works to keep minutes so that they can be approved as part of that meeting and shared immediately after the meeting completes. In the event that there is little to discuss, the Chair of the board may opt to cancel a meeting, allowing the board to meet every other month.
 
-- Dec 08, 2026 [Board meeting #56 agenda](https://docs.google.com/document/d/1kbMI9wGaq81guYUG2hkP8CK7A926ukxAUEUylLwHU2k/edit?tab=t.0)
+- Jan 12, 2027 [Board meeting #57 agenda](https://docs.google.com/document/d/1YphvmG_L08yg9nWFNg-1N-6V7_yksPeKqTX3o__k0TE/edit?tab=t.0)
+
+Past years:
+
+<details>
+  <summary>2026</summary>
+
+- Dec 08, 2026 [Board meeting #56 minutes](https://drive.google.com/file/d/1MLN7CkQrSczZ5dFOMYSFfOmqKkAJtHBb/view?usp=drive_link)
 - Nov 10, 2026 [Board meeting #55 minutes](https://drive.google.com/file/d/1RHc7iH-B2Jr9k3R1tmYceJGXdacqia0l/view?usp=drive_link)
-- Oct 13, 2026 [Board meeting #54 minutes](https://drive.google.com/file/d/1yFcYhykZ1Zpq10vL6gXNRhwvRPbo8lKr/view?usp=drive_link)
+- Oct 13, 2026 [Board meeting #54 minutes](https://drive.google.com/file/d/17KGyAeIYIGJYw7LQDGBhk3z9JDL91_hf/view?usp=drive_link)
 - Sep 08, 2026 (meeting canceled)
 - Aug 11, 2026 [Board meeting #53 minutes](https://drive.google.com/file/d/1ixwjTITyFdZsjnLwwGDFq-GhYPUUW1x3/view?usp=sharing)
 - Jul 14, 2026 [Board meeting #52 minutes](https://drive.google.com/file/d/1MbSGBku2gnelt6Bl2eTQGjgLtQb7QyFh/view?usp=sharing)
@@ -77,7 +84,7 @@ The Board of Directors meets monthly on the second Tuesday of the month. At each
 - Feb 10, 2026 [Board meeting #47 minutes](https://drive.google.com/file/d/15oeP_LM7Oy0soqAn6eSSCHRd01nOuEP8/view?usp=sharing)
 - Jan 13, 2026 [Board meeting #46 minutes](https://drive.google.com/file/d/1pYHLKXAsPHJQKKoA3zOgQgf5MWmOlHnb/view)
 
-Past years:
+</details>
 
 <details>
   <summary>2025</summary>
