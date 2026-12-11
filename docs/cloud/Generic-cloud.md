@@ -37,24 +37,17 @@ Cloud-init creates the `almalinux` user and installs the public key of the
 key pair for it. Log in as `almalinux`; the user can run `sudo` without a
 password. Password logins are disabled.
 
-### ppc64le and s390x instances need a config drive
+### ppc64le and s390x instances
 
-Before it runs, cloud-init checks whether the instance is on a cloud it
-knows. It recognizes OpenStack by the DMI (SMBIOS) data of the virtual
-machine, or by an attached config drive. IBM POWER (ppc64le) and IBM Z
-(s390x) virtual machines have no DMI data, so on these architectures an
-instance without a config drive is not recognized and cloud-init stays
-disabled: the `almalinux` user is not created, the SSH key is not installed,
-and SSH asks for a password that does not exist.
+cloud-init recognizes the OpenStack datasource either by the DMI (SMBIOS) data
+on the machine or by an attached config drive. ppc64le and s390x do not provide
+DMI data, so on these architectures, cloud-init will not detect the OpenStack
+datasource and will stay disabled by default. This is deliberate in cloud-init;
+see cloud-init's
+[documentation](https://docs.cloud-init.io/en/latest/reference/breaking_changes.html#strict-datasource-identity-before-network)
+and the associated [CVE](https://www.cve.org/CVERecord?id=CVE-2024-6174).
 
-This is deliberate in cloud-init, not a defect of the image. An instance
-that cannot prove which cloud it runs on must not fetch its configuration
-from the metadata service address, because anything on the local network
-could answer there (CVE-2024-6174). See
-[Strict datasource identity before network](https://docs.cloud-init.io/en/latest/reference/breaking_changes.html)
-in the cloud-init documentation.
-
-Start such instances with a config drive:
+To enable cloud-init on such instances, start them with a config drive:
 
 ```shell
 $ openstack server create --config-drive True --image almalinux-10-ppc64le \
@@ -67,10 +60,9 @@ or make it the default for every instance started from the image:
 $ openstack image set --property img_config_drive=mandatory almalinux-10-ppc64le
 ```
 
-If your network is trusted and you prefer the metadata service to a config
-drive, you can tell cloud-init in your own copy of the image that it runs on
-OpenStack. Either add a file such as `/etc/cloud/cloud.cfg.d/99-datasource.cfg`
-with
+Alternatively, if your network is trusted and you prefer the metadata service
+to a config drive, either add a file such as
+`/etc/cloud/cloud.cfg.d/99-datasource.cfg` with
 
 ```yaml
 datasource_list: [OpenStack]
@@ -78,7 +70,7 @@ datasource_list: [OpenStack]
 
 or add `ci.ds=OpenStack` to the kernel command line.
 
-To check on a running instance which data source was found, look at
+To check on a running instance which datasource was found, look at
 `/run/cloud-init/ds-identify.log` and the output of `cloud-init status --long`.
 
 ## Verify AlmaLinux 8 images
