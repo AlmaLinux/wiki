@@ -6,6 +6,77 @@ title: "ELevate Changelog"
 
 **Note**, this changelog only includes updates made from 2024-09-24 onwards, and does not include any changes made prior to this date.
 
+## 2026-12-16
+
+Released to Stable:
+
+#### Leapp Repository
+
+- `leapp-upgrade-el8toel9` and `leapp-upgrade-el9toel10` 0.25.0-2.elevate.3 (released to Testing on 2026-12-10):
+  - Remove dracut's LVM udev rules (`64-lvm.rules`) from the upgrade initramfs, so that all logical volumes are activated by the LVM autoactivation rules. This is the upstream fix [(33cbdfa7711737cc70e1d123e605db3139b252c5)](https://github.com/oamg/leapp-repository/commit/33cbdfa7711737cc70e1d123e605db3139b252c5) of the emergency shell on systems with LVM on top of MD RAID ([oamg/leapp-repository#1590](https://github.com/oamg/leapp-repository/issues/1590))
+  - The ELevate own fix of the same problem (dropping the inherited `rd.lvm.lv` kernel arguments from the upgrade boot entry) is reverted as superseded. The `rd.lvm.lv` arguments are kept on the kernel command line of the upgraded system again
+
+#### Leapp Data
+
+- `leapp-data` 0.14-4.20261013 (upgrades from EL8 and EL9) and `leapp-data` 0.6-16.20241127 (upgrades from CentOS 7), released to Testing on 2026-11-26:
+  - Leapp data updated to the upstream state [(f58a265b498317742927826c5d5ee75e09a26e8e)](https://github.com/oamg/leapp-repository/commit/f58a265b498317742927826c5d5ee75e09a26e8e): PES events (including the 9.10 and 10.4 ones) and device driver deprecation data (0.14-4 only)
+  - Vendor **MariaDB**: the `el8-mariadb-main`, `el9-mariadb-main` and `el10-mariadb-main` target repositories are switched to `dlm.mariadb.com`. It fixes the upgrade failure `Failed to download metadata for repo 'el8-mariadb-main'` (`el9-mariadb-main`, `el10-mariadb-main`) on systems with the MariaDB repository enabled: the `11.rolling` and `12.rolling` series are not provided by `mirror.mariadb.org` anymore
+
+## 2026-12-10
+
+Released to Testing:
+
+#### Leapp Repository
+
+- `leapp-upgrade-el8toel9` and `leapp-upgrade-el9toel10` 0.25.0-2.elevate.3:
+  - Remove dracut's LVM udev rules (`64-lvm.rules`) from the upgrade initramfs, so that all logical volumes are activated by the LVM autoactivation rules. This is the upstream fix [(33cbdfa7711737cc70e1d123e605db3139b252c5)](https://github.com/oamg/leapp-repository/commit/33cbdfa7711737cc70e1d123e605db3139b252c5) of the emergency shell on systems with LVM on top of MD RAID ([oamg/leapp-repository#1590](https://github.com/oamg/leapp-repository/issues/1590))
+  - The ELevate own fix of the same problem (dropping the inherited `rd.lvm.lv` kernel arguments from the upgrade boot entry) is reverted as superseded. The `rd.lvm.lv` arguments are kept on the kernel command line of the upgraded system again
+
+## 2026-11-26
+
+Released to Testing:
+
+#### Leapp Data
+
+- `leapp-data` 0.14-4.20261013 (upgrades from EL8 and EL9):
+  - Leapp data updated to the upstream state [(f58a265b498317742927826c5d5ee75e09a26e8e)](https://github.com/oamg/leapp-repository/commit/f58a265b498317742927826c5d5ee75e09a26e8e): PES events (including the 9.10 and 10.4 ones) and device driver deprecation data
+  - Vendor **MariaDB**: the `el9-mariadb-main` and `el10-mariadb-main` target repositories are switched to `dlm.mariadb.com`
+- `leapp-data` 0.6-16.20241127 (upgrades from CentOS 7):
+  - Vendor **MariaDB**: the `el8-mariadb-main` target repository is switched to `dlm.mariadb.com`
+- The Vendor **MariaDB** change fixes the upgrade failure `Failed to download metadata for repo 'el8-mariadb-main'` (`el9-mariadb-main`, `el10-mariadb-main`) on systems with the MariaDB repository enabled: the `11.rolling` and `12.rolling` series are not provided by `mirror.mariadb.org` anymore
+
+## 2026-11-17
+
+Released to Stable (the ELevate 0.25.0 line, released to Testing on 2026-11-04):
+
+#### Leapp Repository
+
+- Update to the upstream 0.25.0-2 version, with the ELevate vendors patch rebased on [v0.25.0](https://github.com/oamg/leapp-repository/releases/tag/v0.25.0) and upstream commits synced up to [9c3f807ea918d662c7f291c089f23e63f9948f4e](https://github.com/oamg/leapp-repository/commit/9c3f807ea918d662c7f291c089f23e63f9948f4e)
+- Upgrade from the target OS installation ISO (`leapp upgrade --iso`) is supported for AlmaLinux, see [Upgrading air-gapped systems using the target OS installation ISO](/elevate/ELevating-CentOS7-to-AlmaLinux-10#upgrading-air-gapped-systems-using-the-target-os-installation-iso)
+- Drop the inherited `rd.lvm.lv` kernel arguments from the upgrade boot entry: fixes the emergency shell on systems with LVM on top of MD RAID, where only the root and swap logical volumes were activated in the upgrade initramfs ([oamg/leapp-repository#1590](https://github.com/oamg/leapp-repository/issues/1590))
+- Accept custom target repositories in the basic target OS repositories check: fixes the "Cannot find required basic target OS repositories" inhibitor on systems managed by Foreman/Katello or private mirrors
+- Count the upgrade kernel, initramfs and HMAC files left in `/boot` by a failed upgrade attempt as available space in the `/boot` check ([oamg/leapp-repository#1311](https://github.com/oamg/leapp-repository/issues/1311))
+- Fix CVE-2026-75092 (`scanmysql` executes the MySQL query under the `mysql` user)
+- Remove the AlmaLinux 9.7 source upgrade path
+- Repository mapping data format 2.0.0
+- CentOS 7 upgrade path (`leapp-upgrade-el7toel8` 0.21.0-5.elevate.6): inhibit the upgrade to an OS of a different vendor (e.g. CentOS 7 to AlmaLinux 8) when Secure Boot is enabled. The upgrade kernel is signed by the target OS vendor and is refused by the bootloader of the installed OS with the `invalid signature` error after the reboot, see [ELevate Frequent Issues](/elevate/ELevate-frequent-issues#the-upgrade-entry-fails-to-boot-with-invalid-signature-when-secure-boot-is-enabled) ([AlmaLinux/leapp-repository#159](https://github.com/AlmaLinux/leapp-repository/issues/159))
+
+#### Leapp Data
+
+- Leapp data updated to the upstream state of leapp-repository 0.25.0 [(d3e247addef3cab1dd54c034ad45251f2a731964)](https://github.com/oamg/leapp-repository/commit/d3e247addef3cab1dd54c034ad45251f2a731964)
+- Data stream version 5.0, repository mapping version format 2.0.0 (including the vendors data)
+- New data packages for the AlmaLinux 9 to AlmaLinux 10 **x86_64_v2** and AlmaLinux Kitten 10 **x86_64_v2** upgrades: `leapp-data-almalinux-x86_64_v2` and `leapp-data-almalinux-kitten-x86_64_v2`, see [Upgrading AlmaLinux 9 to AlmaLinux 10 x86_64_v2](/elevate/ELevating-CentOS7-to-AlmaLinux-10#upgrading-almalinux-9-to-almalinux-10-x86-64-v2)
+- Vendor **EPEL**:
+  - enabled for the AlmaLinux 9 to AlmaLinux 10 / AlmaLinux Kitten 10 **x86_64_v2** upgrades (`epel-release` is upgraded to `epel-release-almalinux-altarch`)
+  - `epel_pes.json_template` refreshed from the current EPEL repodata for the 7to8, 8to9 and 9to10 paths (x86_64, aarch64, ppc64le, s390x)
+  - use the bundled `epel.gpg` key for the AlmaLinux 10 and AlmaLinux Kitten 10 x86_64_v2 repositories
+- Drop the 9.9 `samba-common-libs` split PES event for AlmaLinux: fixes the dnf transaction check failure on 9.8 -> 10.x upgrades with `libsmbclient` installed ([AlmaLinux/leapp-data#198](https://github.com/AlmaLinux/leapp-data/pull/198))
+- Remove the `rhel-hpc` package events (all distributions)
+
+#### Leapp Framework
+
+- Update to the upstream 0.21.0 version (leapp framework 6.6)
+
 ## 2026-11-12
 
 Released to Testing (CentOS 7 upgrade path):
@@ -20,7 +91,7 @@ Released to Testing (the ELevate NG 0.25.0 line is promoted):
 
 #### Leapp Repository
 
-- Update to the upstream 0.25.0-2 version, with the ELevate vendors patch rebased on [v0.25.0](https://github.com/oamg/leapp-repository/releases/tag/v0.25.0) and upstream commits synced up to [9c3f807ea918e18ba63a4b8210021399783edea2](https://github.com/oamg/leapp-repository/commit/9c3f807ea918e18ba63a4b8210021399783edea2)
+- Update to the upstream 0.25.0-2 version, with the ELevate vendors patch rebased on [v0.25.0](https://github.com/oamg/leapp-repository/releases/tag/v0.25.0) and upstream commits synced up to [9c3f807ea918d662c7f291c089f23e63f9948f4e](https://github.com/oamg/leapp-repository/commit/9c3f807ea918d662c7f291c089f23e63f9948f4e)
 - Upgrade from the target OS installation ISO (`leapp upgrade --iso`) is supported for AlmaLinux, see the [ELevate NG Testing Guide](/elevate/ELevate-NG-testing-guide#upgrading-air-gapped-systems-using-the-target-os-installation-iso)
 - Drop the inherited `rd.lvm.lv` kernel arguments from the upgrade boot entry: fixes the emergency shell on systems with LVM on top of MD RAID, where only the root and swap logical volumes were activated in the upgrade initramfs ([oamg/leapp-repository#1590](https://github.com/oamg/leapp-repository/issues/1590))
 - Accept custom target repositories in the basic target OS repositories check: fixes the "Cannot find required basic target OS repositories" inhibitor on systems managed by Foreman/Katello or private mirrors

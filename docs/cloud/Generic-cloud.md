@@ -18,9 +18,68 @@ repositories:
 
 |                 |                                                                              |                                                                         |                                                                          |                                                                          |                                                                      |
 | --------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| AlmaLinux OS 8  | [x86_64](https://repo.almalinux.org/almalinux/8/cloud/x86_64/images/)        | [aarch64](https://repo.almalinux.org/almalinux/8/cloud/aarch64/images)  | [ppc64le](http://repo.almalinux.org/almalinux/8/cloud/ppc64le/images/)   | [s390x](https://repo.almalinux.org/almalinux/8/cloud/s390x/images/)      |                                                                      |
+| AlmaLinux OS 8  | [x86_64](https://repo.almalinux.org/almalinux/8/cloud/x86_64/images/)        | [aarch64](https://repo.almalinux.org/almalinux/8/cloud/aarch64/images)  | [ppc64le](https://repo.almalinux.org/almalinux/8/cloud/ppc64le/images/)  | [s390x](https://repo.almalinux.org/almalinux/8/cloud/s390x/images/)      |                                                                      |
 | AlmaLinux OS 9  | [x86_64](https://repo.almalinux.org/almalinux/9/cloud/x86_64/images/)        | [aarch64](https://repo.almalinux.org/almalinux/9/cloud/aarch64/images/) | [ppc64le](https://repo.almalinux.org/almalinux/9/cloud/ppc64le/images/)  | [s390x](https://repo.almalinux.org/almalinux/9/cloud/s390x/images/)      |                                                                      |
-| AlmaLinux OS 10 | [x86_64_v2](https://repo.almalinux.org/almalinux/10/cloud/x86_64_v2/images/) | [x86_64](https://repo.almalinux.org/almalinux/10/cloud/x86_64/)         | [aarch64](https://repo.almalinux.org/almalinux/10/cloud/aarch64/images/) | [ppc64le](https://repo.almalinux.org/almalinux/10/cloud/ppc64le/images/) | [s390x](https://repo.almalinux.org/almalinux/10/cloud/s390x/images/) |
+| AlmaLinux OS 10 | [x86_64_v2](https://repo.almalinux.org/almalinux/10/cloud/x86_64_v2/images/) | [x86_64](https://repo.almalinux.org/almalinux/10/cloud/x86_64/images/)  | [aarch64](https://repo.almalinux.org/almalinux/10/cloud/aarch64/images/) | [ppc64le](https://repo.almalinux.org/almalinux/10/cloud/ppc64le/images/) | [s390x](https://repo.almalinux.org/almalinux/10/cloud/s390x/images/) |
+
+## Use the image on OpenStack
+
+Upload the image to the Image service and start an instance with your key pair:
+
+```shell
+$ openstack image create --disk-format qcow2 --container-format bare \
+    --file AlmaLinux-10-GenericCloud-latest.x86_64.qcow2 almalinux-10
+$ openstack server create --image almalinux-10 --flavor <flavor> \
+    --key-name <key pair> --network <network> <instance name>
+```
+
+Cloud-init creates the `almalinux` user and installs the public key of the
+key pair for it. Log in as `almalinux`; the user can run `sudo` without a
+password. Password logins are disabled.
+
+### ppc64le and s390x instances need a config drive
+
+Before it runs, cloud-init checks whether the instance is on a cloud it
+knows. It recognizes OpenStack by the DMI (SMBIOS) data of the virtual
+machine, or by an attached config drive. IBM POWER (ppc64le) and IBM Z
+(s390x) virtual machines have no DMI data, so on these architectures an
+instance without a config drive is not recognized and cloud-init stays
+disabled: the `almalinux` user is not created, the SSH key is not installed,
+and SSH asks for a password that does not exist.
+
+This is deliberate in cloud-init, not a defect of the image. An instance
+that cannot prove which cloud it runs on must not fetch its configuration
+from the metadata service address, because anything on the local network
+could answer there (CVE-2024-6174). See
+[Strict datasource identity before network](https://docs.cloud-init.io/en/latest/reference/breaking_changes.html)
+in the cloud-init documentation.
+
+Start such instances with a config drive:
+
+```shell
+$ openstack server create --config-drive True --image almalinux-10-ppc64le \
+    --flavor <flavor> --key-name <key pair> --network <network> <instance name>
+```
+
+or make it the default for every instance started from the image:
+
+```shell
+$ openstack image set --property img_config_drive=mandatory almalinux-10-ppc64le
+```
+
+If your network is trusted and you prefer the metadata service to a config
+drive, you can tell cloud-init in your own copy of the image that it runs on
+OpenStack. Either add a file such as `/etc/cloud/cloud.cfg.d/99-datasource.cfg`
+with
+
+```yaml
+datasource_list: [OpenStack]
+```
+
+or add `ci.ds=OpenStack` to the kernel command line.
+
+To check on a running instance which data source was found, look at
+`/run/cloud-init/ds-identify.log` and the output of `cloud-init status --long`.
 
 ## Verify AlmaLinux 8 images
 

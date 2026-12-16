@@ -7,6 +7,12 @@ title: "AltArch SIG"
 The purpose of this SIG is to maintain support for alternate (non-mainstream) architectures like x86_32, RISC-V, Raspberry Pi and other SBCs.
 This SIG will work in close collaboration with the Core SIG to ensure all builds remain synchronized with the AlmaLinux OS 10 releases and maintains compatibility with RHEL ecosystem standards.
 
+**Watch the Q&A video**
+
+In this video, we discuss what the AltArch SIG does, how the work that the SIG does impacts the AlmaLinux community, and how you can get involved.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/IbCEnDLe0a0" title="AlmaLinux AltArch SIG - Q&A" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ## How to Join
 
 Joining is easy! You can show up to a meeting, pick up an issue from the list by assigning it to yourself, or ask questions in chat! Not every contributor wants to be a part of the SIG, but if you do, joining is simple.
