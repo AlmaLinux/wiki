@@ -272,6 +272,7 @@ module.exports = {
             children: [
               "/documentation/openscap-guide",
               "/documentation/openscap-guide-for-9",
+              "/documentation/openscap-guide-for-10",
               "/documentation/oval-streams",
               "/documentation/sbom-guide",
               "/documentation/errata",
