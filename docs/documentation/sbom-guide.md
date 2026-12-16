@@ -93,6 +93,8 @@ If you have the RPM file locally, you can compute its hash yourself instead — 
 sha256sum package.rpm | cut -d' ' -f1
 ```
 
+Or you can use the `.rpm` file itself without computing the hash, by passing it to `alma-sbom package` with the `--rpm-package` option.
+
 ## Using the AlmaLinux SBOM tool
 
 The command takes the following form:
