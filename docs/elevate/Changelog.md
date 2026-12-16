@@ -6,6 +6,22 @@ title: "ELevate Changelog"
 
 **Note**, this changelog only includes updates made from 2024-09-24 onwards, and does not include any changes made prior to this date.
 
+## 2026-12-16
+
+Released to Stable:
+
+#### Leapp Repository
+
+- `leapp-upgrade-el8toel9` and `leapp-upgrade-el9toel10` 0.25.0-2.elevate.3 (released to Testing on 2026-12-10):
+  - Remove dracut's LVM udev rules (`64-lvm.rules`) from the upgrade initramfs, so that all logical volumes are activated by the LVM autoactivation rules. This is the upstream fix [(33cbdfa7711737cc70e1d123e605db3139b252c5)](https://github.com/oamg/leapp-repository/commit/33cbdfa7711737cc70e1d123e605db3139b252c5) of the emergency shell on systems with LVM on top of MD RAID ([oamg/leapp-repository#1590](https://github.com/oamg/leapp-repository/issues/1590))
+  - The ELevate own fix of the same problem (dropping the inherited `rd.lvm.lv` kernel arguments from the upgrade boot entry) is reverted as superseded. The `rd.lvm.lv` arguments are kept on the kernel command line of the upgraded system again
+
+#### Leapp Data
+
+- `leapp-data` 0.14-4.20261013 (upgrades from EL8 and EL9) and `leapp-data` 0.6-16.20241127 (upgrades from CentOS 7), released to Testing on 2026-11-26:
+  - Leapp data updated to the upstream state [(f58a265b498317742927826c5d5ee75e09a26e8e)](https://github.com/oamg/leapp-repository/commit/f58a265b498317742927826c5d5ee75e09a26e8e): PES events (including the 9.10 and 10.4 ones) and device driver deprecation data (0.14-4 only)
+  - Vendor **MariaDB**: the `el8-mariadb-main`, `el9-mariadb-main` and `el10-mariadb-main` target repositories are switched to `dlm.mariadb.com`. It fixes the upgrade failure `Failed to download metadata for repo 'el8-mariadb-main'` (`el9-mariadb-main`, `el10-mariadb-main`) on systems with the MariaDB repository enabled: the `11.rolling` and `12.rolling` series are not provided by `mirror.mariadb.org` anymore
+
 ## 2026-12-10
 
 Released to Testing:
