@@ -37,12 +37,20 @@ There are two ways to run the wiki locally to check your changes:
 
 **Please, note, most steps are suitable for all three Linux, Windows and macOS systems, but some commands may need some adjustments.**
 
-#### Install yarn
+#### Use Node.js and yarn
 
-:::tip
-For Windows and macOS, you may need to install [nodejs](https://nodejs.org/en) first.
-:::
+The wiki builds with Node.js 22 and yarn 1, which are the same versions the deploy uses. Use them on Linux, Windows and macOS alike.
 
+- Install [Node.js 22](https://nodejs.org/en/download) from nodejs.org or from your operating system's package manager. Some distributions package npm separately, so install that too if it's missing.
+- Check whether you already have yarn 1:
+  ```sh
+  $ yarn --version
+  ```
+  If it prints a 1.22 version, skip the next step.
+- If the command isn't found, install yarn 1 with npm. If that fails with a permissions error, run it with `sudo`.
+  ```sh
+  $ npm install -g yarn@1
+  ```
 - Install necessary dependencies:
   ```sh
   $ yarn install
