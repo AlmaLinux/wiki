@@ -140,6 +140,10 @@ Here is the command example of generating an SBOM record using the build ID opti
 alma-sbom --output-file 17812.json --file-format cyclonedx-json build --build-id 17812
 ```
 
+:::warning
+The `build` subcommand is currently broken against the production AlmaLinux Build System: `albs.py` reads the build owner's `email` field, which the production ALBS API no longer returns, so the command fails with `KeyError: 'email'`. This is tracked in [AlmaLinux/alma-sbom#94](https://github.com/AlmaLinux/alma-sbom/issues/94). Until it is fixed, use the `package` subcommand with `--rpm-package-hash` or `--rpm-package` to get SBOMs for the individual packages of the build.
+:::
+
 ### Creating an SBOM of a package
 
 You can get the SBOM of a package using the `package` subcommand, providing exactly one of the following arguments:
@@ -161,17 +165,7 @@ An example of generating an SBOM from a local RPM file, in SPDX YAML format with
 alma-sbom --debug --file-format spdx-yaml package --rpm-package /path/to/package.rpm
 ```
 
-### Creating an SBOM of an ISO image
-
-You can get the SBOM of an ISO image using the `iso` subcommand, providing the `--iso-image` argument — the path to the AlmaLinux DVD or Minimal installer ISO image you want to generate the SBOM for. Boot images aren't supported, since they don't contain packages, and ISO images of other distributions are rejected.
-
-Every RPM package on the image is read and, like with `--rpm-package`, enriched with immudb data when available. Large images such as the DVD contain thousands of packages, so this can take a while; use `--debug` to see progress.
-
-```bash
-alma-sbom --output-file iso.spdx.json iso --iso-image /path/to/isoimage
-```
-
-##### An example output of CycloneDX format:
+#### An example output of CycloneDX format:
 
 The following is a trimmed excerpt of the CycloneDX output generated for the `bash-5.1.8-9.el9` package (alma-sbom 0.0.2, CycloneDX 1.6):
 
@@ -206,9 +200,9 @@ The following is a trimmed excerpt of the CycloneDX output generated for the `ba
 
 :::
 
-##### An example output of SPDX format:
+#### An example output of SPDX format:
 
-The following is a trimmed excerpt of the SPDX output generated for the same package (alma-sbom 0.0.2, SPDX 2.3):
+The following is a trimmed excerpt of the SPDX output generated for the same package (alma-sbom 0.0.2, SPDX 2.3). Note that the `documentNamespace` line shows a known bug of alma-sbom 0.0.2 — the UUID is rendered as a Python tuple repr instead of a plain UUID string ([AlmaLinux/alma-sbom#95](https://github.com/AlmaLinux/alma-sbom/issues/95)); the expected form is `https://security.almalinux.org/spdx-0:bash-5.1.8-9.el9-1955a864-dad6-406e-b8f2-f12ce800e16d`.
 
 :::details
 
@@ -243,6 +237,16 @@ The following is a trimmed excerpt of the SPDX output generated for the same pac
 ```
 
 :::
+
+### Creating an SBOM of an ISO image
+
+You can get the SBOM of an ISO image using the `iso` subcommand, providing the `--iso-image` argument — the path to the AlmaLinux DVD or Minimal installer ISO image you want to generate the SBOM for. Boot images aren't supported, since they don't contain packages, and ISO images of other distributions are rejected.
+
+Every RPM package on the image is read and, like with `--rpm-package`, enriched with immudb data when available. Large images such as the DVD contain thousands of packages, so this can take a while; use `--debug` to see progress.
+
+```bash
+alma-sbom --output-file iso.spdx.json iso --iso-image /path/to/isoimage
+```
 
 ## Troubleshooting
 
