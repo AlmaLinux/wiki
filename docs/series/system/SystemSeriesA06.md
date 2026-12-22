@@ -2,7 +2,7 @@
 
 <small>ℹ️ This article is part of AlmaLinux [System Series](/series/).</small>
 
-These packages have been needed for multiple software, such has "Thinkbox Deadline" and were either backported, requested, or discovered as alternatives for AlmaLinux 9 for users migrating from enterprise Linux 8.
+These packages have been needed for multiple software, such as "Thinkbox Deadline" and were either backported, requested, or discovered as alternatives for AlmaLinux 9 for users migrating from enterprise Linux 8.
 
 # Enable CRB:
 
@@ -25,7 +25,7 @@ sudo dnf install -y --nogpgcheck https://mirrors.rpmfusion.org/free/el/rpmfusion
 # Add almalinux-release-devel:
 
 ```Bash
-sudo dnf almalinux-release-devel
+sudo dnf install almalinux-release-devel
 ```
 
 # Add almalinux Extras:
@@ -50,7 +50,7 @@ sudo reboot
 
 ```Bash
 sudo dnf install samba -y
-sudo dnf insall cifs-utils -y
+sudo dnf install cifs-utils -y
 sudo dnf install nfs-utils -y
 ```
 
